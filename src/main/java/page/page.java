@@ -27,5 +27,11 @@ public class page {
         Select select = new Select(element);
         select.selectByValue(value);
     }
+    public void inputTextByName(WebDriver driver,String name,String textIn){
+        WebElement element = PO.getPObyName(driver,name);
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element);
+        element.sendKeys(textIn);
+    }
 
 }

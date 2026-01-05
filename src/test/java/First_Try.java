@@ -1,4 +1,3 @@
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -7,12 +6,14 @@ import java.lang.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import java.time.Duration;
+import java.util.ArrayList;
 import pageObjects.pageObjects;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import page.page;
+import dataObjects.FirstTestCasedataObjects;
+
 
 public class First_Try{
     public static String currDirectory = System.getProperty("user.dir");
@@ -20,6 +21,7 @@ public class First_Try{
     public static WebDriver driver = new EdgeDriver();
     public static pageObjects PO = new pageObjects();
     public static page Page = new page();
+    public static FirstTestCasedataObjects dataObjects = new FirstTestCasedataObjects();
     @Test(enabled=true)
     public void LaunchABrowser(){
         driver.manage().window().maximize();
@@ -32,14 +34,24 @@ public class First_Try{
     @Test(enabled = true)
     public void completeTheForm(){
         try {
-            Page.inputTextByID(driver,"name","Mike");
-            Page.inputTextByID(driver,"email","Mike@test.com");
-            Page.inputTextByID(driver,"phone","123456");
-            Page.inputTextByID(driver,"textarea","ABC Street");
-            Page.clickElementByText(driver,"Male");;
-            Page.clickElementByText(driver,"Sunday");
-            Page.clickElementByText(driver,"Monday");
-            Page.selectValueFromDropdownByID(driver,"country","india");
+
+            Page.inputTextByID(driver,"name",dataObjects.getName());
+            Page.inputTextByID(driver,"email",dataObjects.getEmail());
+            Page.inputTextByID(driver,"phone", dataObjects.getNumber());
+            Page.inputTextByID(driver,"textarea", dataObjects.getAddress());
+            Page.clickElementByText(driver, dataObjects.getGender());
+            String[] country = dataObjects.getDays().split(",");
+            for(int i=0;i<country.length;i++){
+                Page.clickElementByText(driver,country[i]);
+            }
+            Page.selectValueFromDropdownByID(driver,"country", dataObjects.getCountry());
+            Page.selectValueFromDropdownByID(driver,"colors", dataObjects.getColour());
+            Page.selectValueFromDropdownByID(driver,"animals", dataObjects.getAnimal());
+            Page.inputTextByID(driver,"datepicker", dataObjects.getDate1());
+            Page.inputTextByID(driver,"start-date", dataObjects.getDateRangeFrom());
+            Page.inputTextByID(driver,"end-date", dataObjects.getDateRangeTo());
+            Page.clickElementByText(driver,"Submit");
+
         }catch(NoSuchElementException e){
             System.out.println("Element not found");
         }catch (TimeoutException e){
